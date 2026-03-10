@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_sales
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: sales1234
+      MYSQL_DATABASE: salesSystem
+    ports:
+      - "3308:3306"
+    volumes:
+      - salesSystem:/var/lib/mysql
+
+volumes:
+  salesSystem:
